@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isparta Gülleri</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --garden-ink: #20372d;
+            --garden-leaf: #315642;
+            --garden-rose: #b94f5b;
+            --garden-cream: #f7f3eb;
+            --garden-paper: #fffdf8;
+            --garden-gold: #d3ad70;
+        }
+
+        .garden-page {
+            background: var(--garden-cream) !important;
+            color: var(--garden-ink);
+        }
+
+        .garden-nav {
+            background: rgba(255, 253, 248, 0.97) !important;
+            border-bottom: 1px solid #e8dfd2;
+        }
+
+        .garden-nav .navbar-brand {
+            color: var(--garden-ink);
+            letter-spacing: 0.02em;
+        }
+
+        .garden-nav .navbar-brand i {
+            color: var(--garden-rose) !important;
+        }
+
+        .garden-nav .nav-link {
+            color: #53665b;
+            border-radius: 999px;
+            padding-inline: 1rem !important;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .garden-nav .nav-link:hover {
+            background: #f1e8db;
+            color: var(--garden-rose);
+        }
+
+        .garden-hero {
+            position: relative;
+            isolation: isolate;
+            min-height: 540px;
+            overflow: hidden;
+            background: var(--garden-ink);
+        }
+
+        .garden-hero::before {
+            position: absolute;
+            z-index: -1;
+            inset: 0 0 0 auto;
+            width: 58%;
+            background-image:
+                linear-gradient(90deg, var(--garden-ink) 0%, rgba(32, 55, 45, 0.32) 48%, rgba(32, 55, 45, 0.08) 100%),
+                url("https://images.unsplash.com/photo-1495231916356-a86217efff12?auto=format&fit=crop&w=1600&q=85");
+            background-position: center;
+            background-size: cover;
+            clip-path: ellipse(95% 115% at 100% 50%);
+            content: "";
+        }
+
+        .garden-hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: left !important;
+        }
+
+        .garden-hero h1 {
+            max-width: 700px;
+            color: #fff8ed;
+            font-size: clamp(3.2rem, 7vw, 6.5rem);
+            letter-spacing: -0.055em;
+            line-height: 0.98;
+        }
+
+        .garden-hero p {
+            max-width: 520px;
+            color: rgba(255, 248, 237, 0.82);
+        }
+
+        .garden-intro {
+            padding-block: 6rem !important;
+        }
+
+        .garden-intro img {
+            width: 100%;
+            max-height: 540px;
+            border: 10px solid var(--garden-paper);
+            border-radius: 48% 48% 1.5rem 1.5rem !important;
+            object-fit: cover;
+            box-shadow: 0 1.5rem 3.5rem rgba(32, 55, 45, 0.17) !important;
+        }
+
+        .garden-intro h2,
+        .garden-products h2 {
+            color: var(--garden-ink);
+            letter-spacing: -0.035em;
+        }
+
+        .garden-intro .text-secondary,
+        .garden-products .text-secondary {
+            color: #627067 !important;
+            line-height: 1.8;
+        }
+
+        .garden-page .btn-danger {
+            background: var(--garden-rose);
+            border-color: var(--garden-rose);
+            border-radius: 999px;
+            box-shadow: 0 0.6rem 1.4rem rgba(185, 79, 91, 0.2);
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .garden-page .btn-danger:hover {
+            background: #9f3f4b;
+            border-color: #9f3f4b;
+            transform: translateY(-2px);
+        }
+
+        .garden-products {
+            background: #eee8dd !important;
+        }
+
+        .garden-products .text-center > p {
+            color: #6f786e !important;
+        }
+
+        .garden-product-card {
+            overflow: hidden;
+            border: 1px solid rgba(32, 55, 45, 0.08);
+            border-radius: 1.2rem;
+            background: var(--garden-paper);
+            box-shadow: 0 0.8rem 1.8rem rgba(32, 55, 45, 0.08) !important;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .garden-product-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 1.25rem 2.4rem rgba(32, 55, 45, 0.15) !important;
+        }
+
+        .garden-product-image {
+            height: 245px;
+            object-fit: cover;
+            transition: transform 0.45s ease;
+        }
+
+        .garden-product-card:hover .garden-product-image {
+            transform: scale(1.04);
+        }
+
+        .garden-product-card .card-body {
+            padding: 1.5rem;
+        }
+
+        .garden-product-card .card-title {
+            color: var(--garden-rose) !important;
+        }
+
+        .garden-process {
+            padding-block: 5.5rem !important;
+            background: var(--garden-ink);
+        }
+
+        .garden-process h2 {
+            color: #fff8ed;
+            letter-spacing: -0.035em;
+        }
+
+        .garden-step-card {
+            border: 1px solid rgba(255, 248, 237, 0.14) !important;
+            border-radius: 1.2rem;
+            background: #294536;
+            box-shadow: 0 1rem 2rem rgba(10, 25, 18, 0.16) !important;
+        }
+
+        .garden-step-card i {
+            color: var(--garden-gold) !important;
+        }
+
+        .garden-step-card h5 {
+            color: #fff8ed;
+        }
+
+        .garden-step-card p {
+            color: rgba(255, 248, 237, 0.72) !important;
+            line-height: 1.7;
+        }
+
+        .garden-footer {
+            background: #172a22;
+            border-top: 1px solid rgba(255, 248, 237, 0.12);
+        }
+
+        @media (max-width: 767.98px) {
+            .garden-hero {
+                min-height: 460px;
+            }
+
+            .garden-hero::before {
+                width: 100%;
+                opacity: 0.38;
+                clip-path: none;
+                background-image:
+                    linear-gradient(90deg, rgba(32, 55, 45, 0.94), rgba(32, 55, 45, 0.58)),
+                    url("https://images.unsplash.com/photo-1495231916356-a86217efff12?auto=format&fit=crop&w=1000&q=85");
+            }
+
+            .garden-hero h1 {
+                font-size: clamp(3rem, 13vw, 4.5rem);
+            }
+
+            .garden-intro {
+                padding-block: 3.5rem !important;
+            }
+
+            .garden-intro .row {
+                --bs-gutter-x: 1.5rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .garden-nav .nav-link,
+            .garden-page .btn-danger,
+            .garden-product-card,
+            .garden-product-image {
+                transition: none;
+            }
+
+            .garden-page .btn-danger:hover,
+            .garden-product-card:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body class="garden-page d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-lg navbar-light garden-nav shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="bi bi-code-slash me-2 text-primary"></i>Web Tasarımı Temelleri
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Menüyü aç">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Ana Sayfa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="projeler.html">Projeler / Ödevler</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="garden-hero d-flex align-items-center text-white">
+        <div class="container garden-hero-content">
+            <h1 class="display-4 fw-bold mb-3">Isparta Gülleri</h1>
+            <p class="lead mb-0">
+                Güller Şehri'nin kokusu, üretimi ve geleneksel gül ürünleri
+            </p>
+        </div>
+    </header>
+
+    <main>
+        <section class="garden-intro py-5">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <img src="https://images.unsplash.com/photo-1495231916356-a86217efff12?auto=format&fit=crop&w=900&q=85"
+                            alt="Gül bahçesinde pembenin tonlarında güller"
+                            class="img-fluid rounded-4 shadow">
+                    </div>
+                    <div class="col-lg-6">
+                        <h2 class="fw-bold mb-3">Güller Şehri Isparta</h2>
+                        <p class="text-secondary">
+                            Isparta, Türkiye'nin en önemli gül üretim merkezlerinden biridir. Isparta ile ilçeleri
+                            Keçiborlu, Gölhisar, Eğirdir ve Yalvaç çevresindeki gül bahçelerinde özellikle yağ
+                            gülü yetiştirilmektedir.
+                        </p>
+                        <p class="text-secondary">
+                            Uygun iklim ve toprak koşullarında üretilen güller, ilkbaharda açar. Sabah erken saatlerde
+                            toplanan güller aynı gün işlenir. Böylece çiçeklerin doğal kokusu ve içeriği korunmaya çalışılır.
+                        </p>
+                        <a href="isparta-gulleri.html#urunler" class="btn btn-danger px-4">
+                            <i class="bi bi-arrow-down-circle me-2"></i>Gül Ürünlerini Gör
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="urunler" class="garden-products py-5">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold">Isparta'da Gül ile Yapılan Ürünler</h2>
+                    <p class="text-muted">Gül, başta gıda ve kozmetik olmak üzere birçok sektörde değerlendirilmektedir.</p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card garden-product-card h-100 shadow-sm">
+                            <img src="img/gül-ürünleri/gul-suyu.jpg"
+                                class="card-img-top garden-product-image" alt="Cam şişede gül suyu">
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold text-danger">Gül Suyu</h5>
+                                <p class="card-text text-secondary">
+                                    Güların su ile damıtılmasıyla elde edilir. Tatlılarda, içeceklerde ve kişisel bakımda
+                                    kullanılır.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card garden-product-card h-100 shadow-sm">
+                            <img src="img/gül-ürünleri/gul-yagi.jpg"
+                                class="card-img-top garden-product-image" alt="Gül yağının kullanıldığı güzellik ürünleri">
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold text-danger">Gül Yağı</h5>
+                                <p class="card-text text-secondary">
+                                    Binlerce gül tomurcuğundan elde edilir. Parfüm, krem ve aromaterapi alanlarında
+                                    kullanılır.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card garden-product-card h-100 shadow-sm">
+                            <img src="img/gül-ürünleri/gul-receli.jpg"
+                                class="card-img-top garden-product-image" alt="Gül reçeli ve doğal gül ürünleri">
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold text-danger">Gül Reçeli</h5>
+                                <p class="card-text text-secondary">
+                                    Gül yaprakları, şeker ve su kullanılarak hazırlanır. Kahvaltılarda veya tatlıların
+                                    yanında tüketilir.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card garden-product-card h-100 shadow-sm">
+                            <img src="img/gül-ürünleri/gul-lokumu.jpg"
+                                class="card-img-top garden-product-image" alt="Gül lokumu">
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold text-danger">Gül Lokumu</h5>
+                                <p class="card-text text-secondary">
+                                    Gül aroması ile hazırlanan lokumlar Isparta'nın popüler hediyelik tatlıları arasındadır.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card garden-product-card h-100 shadow-sm">
+                            <img src="img/gül-ürünleri/gul-sabunu.jpg"
+                                class="card-img-top garden-product-image" alt="Gül sabunu ve kozmetik ürünleri">
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold text-danger">Gül Sabunu</h5>
+                                <p class="card-text text-secondary">
+                                    Gül suyu veya gül özü içeren sabunlar, temizleyici ve kokulandırıcı olarak üretilir.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card garden-product-card h-100 shadow-sm">
+                            <img src="img/gül-ürünleri/kurutulmus-gul-yapraklari.jpg"
+                                class="card-img-top garden-product-image" alt="Kurutulmuş gül yaprakları">
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold text-danger">Kurutulmuş Gül Yaprakları</h5>
+                                <p class="card-text text-secondary">
+                                    Çay, dekorasyon, kokulu keseler ve hediyelik ürünlerde kullanılmak üzere kurutulur.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="garden-process py-5">
+            <div class="container">
+                <h2 class="fw-bold text-center mb-4">Gül Nasıl İşlenir?</h2>
+                <div class="row g-4 text-center">
+                    <div class="col-md-4">
+                        <div class="card garden-step-card h-100 border-0 shadow-sm p-3">
+                            <div class="card-body">
+                                <i class="bi bi-sunrise text-danger fs-1"></i>
+                                <h5 class="fw-bold mt-3">1. Güller Toplanır</h5>
+                                <p class="text-secondary mb-0">
+                                    Güller sabah erken saatlerde tamamen açılmadan hasat edilir.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card garden-step-card h-100 border-0 shadow-sm p-3">
+                            <div class="card-body">
+                                <i class="bi bi-droplet text-primary fs-1"></i>
+                                <h5 class="fw-bold mt-3">2. Damıtılır</h5>
+                                <p class="text-secondary mb-0">
+                                    Gülden gül suyu elde edilir; yağın alınması için damıtma işlemi yapılır.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card garden-step-card h-100 border-0 shadow-sm p-3">
+                            <div class="card-body">
+                                <i class="bi bi-box-seam text-success fs-1"></i>
+                                <h5 class="fw-bold mt-3">3. Ürüne Dönüştürülür</h5>
+                                <p class="text-secondary mb-0">
+                                    Gül suyu, yağ, reçel, lokum, sabun ve kozmetik ürünlerine dönüştürülür.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="garden-footer text-white text-center py-4 mt-auto">
+        <div class="container">
+            <p class="mb-1">Web Tasarımı Temelleri Dersi</p>
+            <small class="text-white-50">Yusuf Ege Yaylacı</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

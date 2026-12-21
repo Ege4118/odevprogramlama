@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Etiketleri Konu Anlatımı</title>
+    <style>
+        :root {
+            --lesson-ink: #202344;
+            --lesson-violet: #6554d9;
+            --lesson-coral: #ed8068;
+            --lesson-paper: #f3f4fa;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--lesson-paper);
+            color: var(--lesson-ink);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.65;
+        }
+
+        .lesson-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin: 0;
+            padding: 1rem max(1.25rem, calc((100% - 960px) / 2));
+            background: #1d2043;
+        }
+
+        .lesson-nav a {
+            padding: 0.45rem 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 999px;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .lesson-nav a:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .lesson-hero {
+            padding: 3.5rem max(1.25rem, calc((100% - 960px) / 2));
+            background:
+                radial-gradient(circle at 88% 18%, rgba(237, 128, 104, 0.45), transparent 13rem),
+                linear-gradient(115deg, #24264f, #6253c4);
+            color: #fff;
+        }
+
+        .lesson-hero h1 {
+            margin: 0 0 1rem;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            line-height: 1.15;
+        }
+
+        .lesson-meta {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.82);
+        }
+
+        .lesson-meta b {
+            color: #fff;
+        }
+
+        .lesson-main {
+            width: min(960px, calc(100% - 2rem));
+            margin: 2rem auto;
+        }
+
+        .lesson-toc,
+        .lesson-section {
+            padding: clamp(1.25rem, 4vw, 2rem);
+            border: 1px solid #e4e6f0;
+            border-radius: 1rem;
+            background: #fff;
+            box-shadow: 0 0.6rem 1.6rem rgba(32, 35, 68, 0.06);
+        }
+
+        .lesson-toc {
+            border-top: 4px solid var(--lesson-violet);
+        }
+
+        .lesson-toc h2,
+        .lesson-section h2 {
+            margin-top: 0;
+            color: var(--lesson-ink);
+        }
+
+        .lesson-toc ul {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+            gap: 0.5rem 1.5rem;
+            margin-bottom: 0;
+        }
+
+        a {
+            color: var(--lesson-violet);
+        }
+
+        .lesson-section {
+            margin-top: 1.25rem;
+            border-left: 4px solid var(--lesson-coral);
+            scroll-margin-top: 1rem;
+        }
+
+        .lesson-section h2 {
+            padding-bottom: 0.65rem;
+            border-bottom: 1px solid #ececf4;
+        }
+
+        .heading-examples {
+            padding: 1rem 1.25rem;
+            border-radius: 0.75rem;
+            background: #f5f4ff;
+        }
+
+        .heading-examples h1,
+        .heading-examples h2,
+        .heading-examples h3,
+        .heading-examples h4,
+        .heading-examples h5,
+        .heading-examples h6 {
+            margin-block: 0.45rem;
+        }
+
+        mark {
+            padding: 0.1rem 0.3rem;
+            border-radius: 0.25rem;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border: 5px solid #f1efff;
+            border-radius: 1rem;
+        }
+
+        .lesson-footer {
+            margin-top: auto;
+            padding: 1.25rem;
+            background: #1d2043;
+            color: rgba(255, 255, 255, 0.8);
+            text-align: center;
+        }
+
+        .lesson-footer p {
+            margin: 0;
+        }
+
+        hr {
+            display: none;
+        }
+
+        @media (max-width: 575px) {
+            .lesson-nav {
+                padding-inline: 1rem;
+            }
+
+            .lesson-hero {
+                padding-block: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <nav class="lesson-nav" aria-label="Sayfa bağlantıları">
+        <a href="projeler.html">Geri Dön</a> |
+        <a href="index.html">Ana Sayfa</a>
+    </nav>
+
+    <hr>
+
+    <header class="lesson-hero">
+        <h1>HTML Etiketleri Konu Anlatımı</h1>
+        <p class="lesson-meta">
+            <b>Ders:</b> Web Tasarımı Temelleri<br>
+            <b>Hazırlayan:</b> Yusuf Ege Yaylacı<br>
+            <b>Açıklama:</b> Bu sayfada temel HTML etiketleri ve görevleri yer almaktadır.
+        </p>
+    </header>
+
+    <hr>
+
+    <main class="lesson-main">
+        <nav class="lesson-toc" aria-label="İçindekiler">
+            <h2>İçindekiler</h2>
+            <ul>
+                <li><a href="html-etiketleri.html#temel-yapi">1. Temel Sayfa İskeleti</a></li>
+                <li><a href="html-etiketleri.html#basliklar">2. Başlık Etiketleri</a></li>
+                <li><a href="html-etiketleri.html#metin-bicimlendirme">3. Metin Biçimlendirme Etiketleri</a></li>
+                <li><a href="html-etiketleri.html#listeler">4. Liste Etiketleri</a></li>
+                <li><a href="html-etiketleri.html#baglantilar-gorseller">5. Bağlantılar ve Görseller</a></li>
+                <li><a href="html-etiketleri.html#tablolar">6. Tablo Etiketleri</a></li>
+            </ul>
+        </nav>
+
+
+    <section class="lesson-section">
+    <h2 id="temel-yapi">1. Temel Sayfa İskeleti</h2>
+    <p>Bir HTML sayfası şu temel etiketlerden oluşur:</p>
+    <ul>
+        <li><b>!DOCTYPE html :</b> Sayfanın HTML5 olduğunu belirtir.</li>
+        <li><b>html :</b> Bütün kodların yazıldığı ana etikettir.</li>
+        <li><b>head :</b> Sayfa başlığı ve ayarların bulunduğu kısımdır.</li>
+        <li><b>body :</b> Sayfada ekranda görünen yazı ve resimlerin yer aldığı kısımdır.</li>
+    </ul>
+
+    <hr>
+
+
+    </section>
+    <section class="lesson-section">
+    <h2 id="basliklar">2. Başlık Etiketleri (h1 - h6)</h2>
+    <p>HTML'de başlıklarda önem sırasına göre h1'den h6'ya kadar etiketler kullanılır:</p>
+    <div class="heading-examples">
+    <h1>h1 - En Büyük Başlık</h1>
+    <h2>h2 - İkinci Büyük Başlık</h2>
+    <h3>h3 - Üçüncü Başlık</h3>
+    <h4>h4 - Dördüncü Başlık</h4>
+    <h5>h5 - Beşinci Başlık</h5>
+    <h6>h6 - En Küçük Başlık</h6>
+    </div>
+
+    <hr>
+
+
+    </section>
+    <section class="lesson-section">
+    <h2 id="metin-bicimlendirme">3. Metin Biçimlendirme Etiketleri</h2>
+    <p>Yazıları düzenlemek için kullanılan temel etiketler:</p>
+    <p><b>p :</b> Paragraf oluşturur.</p>
+    <p><b>b veya strong :</b> Yazıyı <b>kalın</b> yapar.</p>
+    <p><b>i veya em :</b> Yazıyı <i>italik (eğik)</i> yapar.</p>
+    <p><b>u :</b> Yazının <u>altını çizer</u>.</p>
+    <p><b>s :</b> Yazının <s>üzerini çizer</s>.</p>
+    <p><b>mark :</b> Yazıyı <mark>sarı renkli vurgulu</mark> yapar.</p>
+    <p><b>br :</b> Bir alt satıra geçer.<br>Alt satıra geçildi.</p>
+    <p><b>hr :</b> Araya yatay çizgi çeker.</p>
+
+    <hr>
+
+
+    </section>
+    <section class="lesson-section">
+    <h2 id="listeler">4. Liste Etiketleri</h2>
+    <h3>Sırasız Liste (ul ve li)</h3>
+    <ul>
+        <li>HTML Dersi</li>
+        <li>CSS Dersi</li>
+        <li>Bootstrap Dersi</li>
+    </ul>
+
+    <h3>Sıralı Liste (ol ve li)</h3>
+    <ol>
+        <li>Konunun öğrenilmesi</li>
+        <li>Kodların yazılması</li>
+        <li>Sayfanın test edilmesi</li>
+    </ol>
+
+    <hr>
+
+
+    </section>
+    <section class="lesson-section">
+    <h2 id="baglantilar-gorseller">5. Bağlantılar ve Görseller</h2>
+    <p>
+        <b>a :</b> Link (köprü) vermek için kullanılır. Örnek: <a href="https://www.google.com" target="_blank">Google
+            Sitesi</a>
+    </p>
+    <p>
+        <b>img :</b> Sayfaya resim eklemek için kullanılır:
+    </p>
+    <img src="img/ben2.jpg" alt="Örnek Fotoğraf" width="120" height="120">
+
+    <hr>
+
+
+    </section>
+    <section class="lesson-section">
+    <h2 id="tablolar">6. Tablo Etiketleri</h2>
+    <p>Tablo oluştururken kullanılan temel etiketler:</p>
+    <ul>
+        <li><b>table :</b> Tablo alanını başlatır.</li>
+        <li><b>tr :</b> Satır ekler.</li>
+        <li><b>th :</b> Başlık hücresi ekler.</li>
+        <li><b>td :</b> Normal veri hücresi ekler.</li>
+    </ul>
+
+    <hr>
+    </section>
+    </main>
+
+    <footer class="lesson-footer">
+        <small>Yusuf Ege Yaylacı - Web Tasarımı Temelleri Dersi</small>
+    </footer>
+
+</body>
+
+</html>
